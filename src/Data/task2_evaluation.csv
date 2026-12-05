@@ -1,6 +1,7 @@
 Modell,Art,Features,MAE_Train,R2_Train,MAE_Val,R2_Val,dMAE_Val_abs,dMAE_Val_%,dR2_Val_abs,Übernommen
 Baseline,Baseline,14,1.3849,0.3228,1.3852,0.0976,0.0,0.0,0.0,-
 Negativwerte auf 0,einzeln,14,1.3844,0.3232,1.3865,0.0961,0.0013,0.0942,-0.0015,-
+Negativwerte als NaN,einzeln,14,1.3841,0.3235,1.3879,0.0946,0.0027,0.1928,-0.003,-
 Regen pro Stunde,einzeln,14,1.3857,0.3168,1.222,0.2649,-0.1632,-11.7839,0.1673,-
 Ausreißer Mittelwert,einzeln,14,0.9143,0.6481,1.2805,0.1658,-0.1047,-7.5567,0.0682,-
 Ausreißer Median,einzeln,14,1.0045,0.5569,1.4745,0.0289,0.0893,6.4488,-0.0687,-
@@ -8,7 +9,7 @@ Ausreißer IQR-Grenze,einzeln,14,0.8482,0.7185,1.2618,0.0936,-0.1234,-8.9095,-0.
 Ausreißer 5./95. Perzentil,einzeln,14,0.8524,0.7116,1.2757,0.045,-0.1095,-7.9041,-0.0526,-
 Ausreißer Winsorizing,einzeln,14,0.8541,0.7111,1.2878,0.0337,-0.0974,-7.0336,-0.0639,-
 Ausreißer 5./95. Perzentil (alle Schadstoffe),einzeln,14,0.7977,0.7551,1.3802,-0.047,-0.005,-0.3639,-0.1446,-
-log(1+x),einzeln,14,0.8633,0.6593,1.2702,-0.2713,-0.115,-8.3014,-0.3689,-
+log(1+x),einzeln,14,0.8621,0.663,1.2689,-0.2603,-0.1163,-8.393,-0.3579,-
 PowerTransformer,einzeln,14,0.8695,0.7116,1.4742,-0.0021,0.089,6.4216,-0.0997,-
 co2/o3 entfernt,einzeln,12,1.4309,0.281,1.3661,0.1623,-0.0191,-1.381,0.0647,-
 Listwise Deletion,einzeln,14,1.4366,0.3575,1.5119,-0.0541,0.1267,9.1468,-0.1517,-
@@ -25,80 +26,82 @@ Feature Selection: Top 10 Korrelation,einzeln,10,1.4668,0.2311,1.2374,0.247,-0.1
 Feature Selection: VIF < 10,einzeln,14,1.3849,0.3228,1.3852,0.0976,0.0,0.0,0.0,-
 Feature Selection: Backward Elimination,einzeln,13,1.387,0.3225,1.3853,0.0938,0.0001,0.0082,-0.0038,-
 Feature Selection: Forward Selection,einzeln,8,1.4834,0.2271,1.0705,0.4762,-0.3147,-22.7195,0.3786,-
-Negativwerte auf 0,kumulativ,14,1.3844,0.3232,1.3865,0.0961,0.0013,0.0942,-0.0015,ja
-Regen pro Stunde,kumulativ,14,1.3852,0.3172,1.2223,0.2647,-0.163,-11.7637,0.1671,ja
-Ausreißer Mittelwert | keine Transformation | co2/o3 behalten,kumulativ,14,0.9119,0.6459,1.1498,0.3106,-0.2354,-16.9966,0.213,nein
-Ausreißer Mittelwert | log(1+x) | co2/o3 behalten,kumulativ,14,0.8769,0.6628,1.141,0.3362,-0.2442,-17.6294,0.2386,nein
-Ausreißer Mittelwert | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8478,0.6881,1.2951,0.1846,-0.0901,-6.5025,0.0871,nein
-Ausreißer Median | keine Transformation | co2/o3 behalten,kumulativ,14,1.0061,0.5531,1.2875,0.1716,-0.0977,-7.0565,0.074,nein
-Ausreißer Median | log(1+x) | co2/o3 behalten,kumulativ,14,0.9663,0.5891,1.2563,0.3106,-0.129,-9.3097,0.213,nein
-Ausreißer Median | PowerTransformer | co2/o3 behalten,kumulativ,14,0.9364,0.6155,1.4144,0.1573,0.0292,2.1078,0.0597,nein
-Ausreißer IQR-Grenze | keine Transformation | co2/o3 behalten,kumulativ,14,0.8406,0.7191,1.1568,0.2403,-0.2284,-16.486,0.1427,nein
-Ausreißer IQR-Grenze | log(1+x) | co2/o3 behalten,kumulativ,14,0.8462,0.7285,1.1985,0.3138,-0.1867,-13.4772,0.2163,nein
-Ausreißer IQR-Grenze | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8331,0.7358,1.3481,0.189,-0.0372,-2.6825,0.0914,nein
-Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 behalten,kumulativ,14,0.8453,0.7122,1.171,0.1934,-0.2142,-15.4646,0.0958,nein
-Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 behalten,kumulativ,14,0.8423,0.7303,1.2102,0.2922,-0.175,-12.631,0.1946,nein
-Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8333,0.7359,1.3583,0.1759,-0.0269,-1.9392,0.0783,nein
-Ausreißer Winsorizing | keine Transformation | co2/o3 behalten,kumulativ,14,0.847,0.7117,1.1837,0.184,-0.2016,-14.5509,0.0864,nein
-Ausreißer Winsorizing | log(1+x) | co2/o3 behalten,kumulativ,14,0.8379,0.733,1.224,0.2773,-0.1612,-11.6387,0.1797,nein
-Ausreißer Winsorizing | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8367,0.7359,1.3594,0.1748,-0.0258,-1.8621,0.0772,nein
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 behalten,kumulativ,14,0.7894,0.757,1.3842,-0.055,-0.001,-0.071,-0.1526,nein
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 behalten,kumulativ,14,0.802,0.7557,1.3901,0.0914,0.0049,0.3505,-0.0062,nein
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8389,0.7336,1.3716,0.1615,-0.0136,-0.9839,0.0639,nein
-Ausreißer Mittelwert | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9727,0.6203,1.0096,0.449,-0.3756,-27.1165,0.3514,nein
-Ausreißer Mittelwert | log(1+x) | co2/o3 entfernt,kumulativ,12,0.9104,0.6478,0.9951,0.5072,-0.3901,-28.1619,0.4096,nein
-Ausreißer Mittelwert | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8739,0.6787,1.2036,0.3209,-0.1816,-13.1099,0.2233,nein
-Ausreißer Median | keine Transformation | co2/o3 entfernt,kumulativ,12,1.0617,0.5279,1.2097,0.2214,-0.1755,-12.6714,0.1238,nein
-Ausreißer Median | log(1+x) | co2/o3 entfernt,kumulativ,12,1.0086,0.5711,1.1101,0.4493,-0.2751,-19.862,0.3517,nein
-Ausreißer Median | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.9675,0.6044,1.3491,0.261,-0.0361,-2.6038,0.1634,nein
-Ausreißer IQR-Grenze | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9087,0.6909,0.9163,0.4873,-0.4689,-33.8525,0.3897,nein
-Ausreißer IQR-Grenze | log(1+x) | co2/o3 entfernt,kumulativ,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,ja
-Ausreißer IQR-Grenze | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8688,0.7216,1.1497,0.407,-0.2355,-17.0012,0.3094,nein
-Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9124,0.6834,0.946,0.4374,-0.4392,-31.7099,0.3398,nein
-Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 entfernt,kumulativ,12,0.8852,0.7104,0.8549,0.6091,-0.5303,-38.2831,0.5115,nein
-Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8688,0.7216,1.1583,0.397,-0.2269,-16.3788,0.2994,nein
-Ausreißer Winsorizing | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9137,0.6828,0.9559,0.4311,-0.4293,-30.9892,0.3335,nein
-Ausreißer Winsorizing | log(1+x) | co2/o3 entfernt,kumulativ,12,0.8796,0.7129,0.8652,0.6012,-0.5201,-37.5431,0.5036,nein
-Ausreißer Winsorizing | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8724,0.7209,1.1515,0.4026,-0.2337,-16.8719,0.305,nein
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 entfernt,kumulativ,12,0.8245,0.7446,1.2241,0.1747,-0.1611,-11.6318,0.0771,nein
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 entfernt,kumulativ,12,0.8376,0.7408,1.1303,0.381,-0.2549,-18.3991,0.2834,nein
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.878,0.7159,1.1168,0.4334,-0.2684,-19.3761,0.3358,nein
-Listwise Deletion,kumulativ,12,0.8776,0.7394,0.9895,0.4988,-0.3957,-28.5667,0.4012,nein
-Imputation pm25_lowcost: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation pm25_lowcost: Mittelwert,je Feature,12,0.8956,0.7043,0.8381,0.633,-0.5472,-39.5002,0.5354,-
-Imputation no: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation no: Mittelwert,je Feature,12,0.8895,0.7081,0.8459,0.6261,-0.5393,-38.9314,0.5285,-
-Imputation no: Regression,je Feature,12,0.8896,0.7083,0.8436,0.6272,-0.5416,-39.1005,0.5296,-
-Imputation no: KNN,je Feature,12,0.8896,0.7082,0.8432,0.6274,-0.542,-39.125,0.5298,-
-Imputation no2: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation no2: Mittelwert,je Feature,12,0.8895,0.7082,0.8466,0.6259,-0.5386,-38.8797,0.5283,-
-Imputation no2: Regression,je Feature,12,0.8897,0.7083,0.8454,0.6264,-0.5398,-38.9697,0.5288,-
-Imputation no2: KNN,je Feature,12,0.8898,0.7083,0.8448,0.6266,-0.5404,-39.0121,0.529,-
-Imputation ufp: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation ufp: Mittelwert,je Feature,12,0.8895,0.7082,0.8465,0.626,-0.5387,-38.8913,0.5284,-
-Imputation ufp: Regression,je Feature,12,0.8841,0.7127,0.8753,0.5981,-0.5099,-36.8121,0.5005,-
-Imputation ufp: KNN,je Feature,12,0.8839,0.7132,0.8771,0.5969,-0.5081,-36.6808,0.4993,-
-Imputation temperature: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation temperature: Mittelwert,je Feature,12,0.8897,0.7081,0.8459,0.6263,-0.5393,-38.9307,0.5287,-
-Imputation relative_humidity: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation relative_humidity: Mittelwert,je Feature,12,0.8894,0.7083,0.8473,0.6254,-0.5379,-38.8344,0.5278,-
-Imputation pressure: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation pressure: Mittelwert,je Feature,12,0.8895,0.7081,0.846,0.6262,-0.5392,-38.9247,0.5286,-
-Imputation wind_speed: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation wind_speed: Mittelwert,je Feature,12,0.8895,0.7082,0.8465,0.626,-0.5387,-38.888,0.5284,-
-Imputation wind_direction: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation wind_direction: Mittelwert,je Feature,12,0.8913,0.707,0.8415,0.6302,-0.5438,-39.254,0.5326,-
-Imputation glob_rad: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation glob_rad: Mittelwert,je Feature,12,0.889,0.7084,0.85,0.6235,-0.5352,-38.6378,0.5259,-
-Imputation rain_per_hour: Median,je Feature,12,0.8895,0.7082,0.8464,0.626,-0.5388,-38.8944,0.5284,-
-Imputation rain_per_hour: Mittelwert,je Feature,12,0.8892,0.7083,0.8478,0.6251,-0.5374,-38.7964,0.5275,-
-Imputation je Feature,kumulativ,12,0.898,0.7027,0.83,0.6391,-0.5552,-40.0828,0.5415,ja
-Windrichtung sin/cos,kumulativ,13,0.9016,0.7057,0.8076,0.6616,-0.5776,-41.6974,0.564,ja
-Interaktion Lowcost x Feuchte,kumulativ,14,0.903,0.7083,0.7601,0.7071,-0.6251,-45.1257,0.6095,ja
-StandardScaler,kumulativ,14,0.903,0.7083,0.7601,0.7071,-0.6251,-45.1257,0.6095,ja
+Negativwerte auf 0,kumulativ,14,1.3844,0.3232,1.3865,0.0961,0.0013,0.0942,-0.0015,nein
+Negativwerte als NaN,kumulativ,14,1.3841,0.3235,1.3879,0.0946,0.0027,0.1928,-0.003,ja
+Regen pro Stunde,kumulativ,14,1.3849,0.3175,1.2233,0.2639,-0.1619,-11.6858,0.1663,ja
+Ausreißer Mittelwert | keine Transformation | co2/o3 behalten,kumulativ,14,0.9117,0.6461,1.1498,0.31,-0.2355,-16.998,0.2124,nein
+Ausreißer Mittelwert | log(1+x) | co2/o3 behalten,kumulativ,14,0.8776,0.6649,1.1343,0.3451,-0.2509,-18.1121,0.2476,nein
+Ausreißer Mittelwert | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8491,0.6885,1.294,0.1871,-0.0912,-6.5862,0.0896,nein
+Ausreißer Median | keine Transformation | co2/o3 behalten,kumulativ,14,1.0061,0.5533,1.2882,0.1713,-0.097,-7.0006,0.0737,nein
+Ausreißer Median | log(1+x) | co2/o3 behalten,kumulativ,14,0.9651,0.5919,1.2496,0.3212,-0.1357,-9.7934,0.2236,nein
+Ausreißer Median | PowerTransformer | co2/o3 behalten,kumulativ,14,0.9377,0.6161,1.4088,0.1651,0.0236,1.7031,0.0675,nein
+Ausreißer IQR-Grenze | keine Transformation | co2/o3 behalten,kumulativ,14,0.8403,0.7193,1.157,0.2391,-0.2282,-16.4744,0.1415,nein
+Ausreißer IQR-Grenze | log(1+x) | co2/o3 behalten,kumulativ,14,0.8457,0.7308,1.1796,0.3294,-0.2056,-14.8398,0.2318,nein
+Ausreißer IQR-Grenze | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8336,0.7364,1.3369,0.2014,-0.0483,-3.487,0.1038,nein
+Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 behalten,kumulativ,14,0.845,0.7124,1.1711,0.1921,-0.2141,-15.4577,0.0945,nein
+Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 behalten,kumulativ,14,0.842,0.7327,1.1913,0.3082,-0.1939,-14.0,0.2106,nein
+Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8338,0.7365,1.3465,0.1889,-0.0387,-2.7912,0.0913,nein
+Ausreißer Winsorizing | keine Transformation | co2/o3 behalten,kumulativ,14,0.8468,0.7119,1.1837,0.1827,-0.2015,-14.5465,0.0851,nein
+Ausreißer Winsorizing | log(1+x) | co2/o3 behalten,kumulativ,14,0.8375,0.7352,1.2072,0.2918,-0.178,-12.8492,0.1942,nein
+Ausreißer Winsorizing | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8375,0.7364,1.3502,0.1848,-0.035,-2.526,0.0872,nein
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 behalten,kumulativ,14,0.7888,0.7574,1.3799,-0.053,-0.0053,-0.3848,-0.1506,nein
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 behalten,kumulativ,14,0.8032,0.7564,1.3789,0.1036,-0.0063,-0.456,0.006,nein
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 behalten,kumulativ,14,0.8408,0.734,1.3627,0.1705,-0.0225,-1.6233,0.0729,nein
+Ausreißer Mittelwert | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9726,0.6204,1.0098,0.4488,-0.3754,-27.0982,0.3512,nein
+Ausreißer Mittelwert | log(1+x) | co2/o3 entfernt,kumulativ,12,0.912,0.6509,0.9959,0.5056,-0.3893,-28.105,0.408,nein
+Ausreißer Mittelwert | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8768,0.6794,1.204,0.319,-0.1812,-13.0845,0.2214,nein
+Ausreißer Median | keine Transformation | co2/o3 entfernt,kumulativ,12,1.0615,0.528,1.2104,0.2214,-0.1748,-12.619,0.1238,nein
+Ausreißer Median | log(1+x) | co2/o3 entfernt,kumulativ,12,1.0052,0.5752,1.1135,0.447,-0.2717,-19.6166,0.3494,nein
+Ausreißer Median | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.9693,0.6055,1.3481,0.2617,-0.0371,-2.6762,0.1641,nein
+Ausreißer IQR-Grenze | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9088,0.691,0.9166,0.4865,-0.4686,-33.8277,0.3889,nein
+Ausreißer IQR-Grenze | log(1+x) | co2/o3 entfernt,kumulativ,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,ja
+Ausreißer IQR-Grenze | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8701,0.7227,1.1439,0.4105,-0.2413,-17.418,0.3129,nein
+Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9124,0.6835,0.9464,0.4365,-0.4389,-31.6811,0.339,nein
+Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 entfernt,kumulativ,12,0.8859,0.714,0.8563,0.6067,-0.5289,-38.1828,0.5091,nein
+Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8703,0.7228,1.1526,0.4009,-0.2326,-16.7905,0.3033,nein
+Ausreißer Winsorizing | keine Transformation | co2/o3 entfernt,kumulativ,12,0.9137,0.6829,0.9563,0.4303,-0.4289,-30.9639,0.3327,nein
+Ausreißer Winsorizing | log(1+x) | co2/o3 entfernt,kumulativ,12,0.881,0.7163,0.867,0.5985,-0.5182,-37.4101,0.5009,nein
+Ausreißer Winsorizing | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8737,0.7219,1.1475,0.4047,-0.2377,-17.1601,0.3071,nein
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 entfernt,kumulativ,12,0.8263,0.7449,1.2223,0.174,-0.1629,-11.7592,0.0764,nein
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 entfernt,kumulativ,12,0.8403,0.742,1.1274,0.3837,-0.2578,-18.6133,0.2861,nein
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 entfernt,kumulativ,12,0.8812,0.7167,1.1125,0.4354,-0.2727,-19.6879,0.3378,nein
+Listwise Deletion,kumulativ,12,0.88,0.7406,0.9927,0.4942,-0.3925,-28.3345,0.3966,nein
+Imputation pm25_lowcost: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation pm25_lowcost: Mittelwert,je Feature,12,0.896,0.7078,0.8411,0.6295,-0.5441,-39.2824,0.5319,-
+Imputation no: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation no: Mittelwert,je Feature,12,0.8922,0.7113,0.8524,0.6178,-0.5329,-38.4676,0.5203,-
+Imputation no: Regression,je Feature,12,0.8932,0.7096,0.8471,0.6242,-0.5381,-38.8471,0.5266,-
+Imputation no: KNN,je Feature,12,0.8922,0.7098,0.8438,0.6254,-0.5414,-39.0864,0.5278,-
+Imputation no2: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation no2: Mittelwert,je Feature,12,0.89,0.7117,0.8483,0.6234,-0.5369,-38.7581,0.5258,-
+Imputation no2: Regression,je Feature,12,0.8902,0.7118,0.8469,0.6242,-0.5383,-38.8598,0.5266,-
+Imputation no2: KNN,je Feature,12,0.8904,0.7118,0.8463,0.6244,-0.5389,-38.906,0.5268,-
+Imputation ufp: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation ufp: Mittelwert,je Feature,12,0.8899,0.7117,0.8481,0.6236,-0.5371,-38.7716,0.526,-
+Imputation ufp: Regression,je Feature,12,0.8832,0.7163,0.88,0.595,-0.5052,-36.4701,0.4974,-
+Imputation ufp: KNN,je Feature,12,0.8829,0.7167,0.8816,0.594,-0.5036,-36.3566,0.4964,-
+Imputation temperature: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation temperature: Mittelwert,je Feature,12,0.8902,0.7116,0.8476,0.6239,-0.5376,-38.8077,0.5263,-
+Imputation relative_humidity: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation relative_humidity: Mittelwert,je Feature,12,0.8898,0.7118,0.8489,0.623,-0.5363,-38.717,0.5254,-
+Imputation pressure: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation pressure: Mittelwert,je Feature,12,0.89,0.7117,0.8477,0.6238,-0.5375,-38.8017,0.5262,-
+Imputation wind_speed: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation wind_speed: Mittelwert,je Feature,12,0.89,0.7117,0.8482,0.6236,-0.537,-38.7662,0.526,-
+Imputation wind_direction: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation wind_direction: Mittelwert,je Feature,12,0.8917,0.7105,0.8426,0.6284,-0.5426,-39.1715,0.5308,-
+Imputation glob_rad: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation glob_rad: Mittelwert,je Feature,12,0.8895,0.7119,0.8517,0.6209,-0.5335,-38.5141,0.5233,-
+Imputation rain_per_hour: Median,je Feature,12,0.89,0.7117,0.8481,0.6236,-0.5371,-38.7735,0.526,-
+Imputation rain_per_hour: Mittelwert,je Feature,12,0.8896,0.7118,0.8495,0.6226,-0.5357,-38.6739,0.525,-
+Imputation je Feature,kumulativ,12,0.9004,0.7041,0.8311,0.6368,-0.5541,-40.0006,0.5392,ja
+"Variante Negativwerte auf 0, Stand 5.4",Vergleich,12,0.898,0.7027,0.83,0.6391,-0.5552,-40.0828,0.5415,-
+Windrichtung sin/cos,kumulativ,13,0.9038,0.707,0.8117,0.6579,-0.5735,-41.4027,0.5603,ja
+Interaktion Lowcost x Feuchte,kumulativ,14,0.9044,0.71,0.7613,0.7067,-0.624,-45.0442,0.6091,ja
+StandardScaler,kumulativ,14,0.9044,0.71,0.7613,0.7067,-0.624,-45.0442,0.6091,ja
 Feature Selection: Varianzfilter,Feature Selection,6,1.2011,0.527,1.054,0.4216,-0.3312,-23.9079,0.324,nein
 Feature Selection: Top 5 Korrelation,Feature Selection,5,1.0373,0.6216,1.3355,0.2118,-0.0497,-3.5866,0.1142,nein
-Feature Selection: Top 10 Korrelation,Feature Selection,10,0.9996,0.6563,1.1571,0.3803,-0.2281,-16.4696,0.2827,nein
-Feature Selection: VIF < 10,Feature Selection,12,0.9024,0.7035,0.8134,0.6582,-0.5718,-41.2783,0.5606,nein
-Feature Selection: Backward Elimination,Feature Selection,14,0.903,0.7083,0.7601,0.7071,-0.6251,-45.1257,0.6095,nein
+Feature Selection: Top 10 Korrelation,Feature Selection,10,0.9952,0.6614,1.1405,0.3938,-0.2447,-17.6675,0.2962,nein
+Feature Selection: VIF < 10,Feature Selection,12,0.9061,0.7051,0.8171,0.6548,-0.5681,-41.0102,0.5573,nein
+Feature Selection: Backward Elimination,Feature Selection,14,0.9044,0.71,0.7613,0.7067,-0.624,-45.0442,0.6091,nein
 Feature Selection: Forward Selection,Feature Selection,7,1.0592,0.6103,0.8547,0.6561,-0.5305,-38.2969,0.5585,nein
