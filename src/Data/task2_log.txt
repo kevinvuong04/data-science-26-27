@@ -2,6 +2,7 @@ Modell | Art | Beschreibung | Features | MAE Train | MAE Val | R2 Train | R2 Val
 Baseline | Baseline | Originaldaten, 14 numerische Features, NaN mit Trainings-Median | 14 | 1.3849 | 1.3852 | 0.3228 | 0.0976 | +0.0000
 Baseline zufälliger Split | Vergleich | wie Baseline, aber zufälliger Split aus Aufgabe 1 | 14 | - | 1.3417 | - | - | 0.3590 | - | -
 Negativwerte auf 0 | einzeln | allein auf den Originaldaten | 14 | 1.3844 | 1.3865 | 0.3232 | 0.0961 | +0.0013
+Negativwerte als NaN | einzeln | allein auf den Originaldaten | 14 | 1.3841 | 1.3879 | 0.3235 | 0.0946 | +0.0027
 Regen pro Stunde | einzeln | allein auf den Originaldaten | 14 | 1.3857 | 1.2220 | 0.3168 | 0.2649 | -0.1632
 Ausreißer Mittelwert | einzeln | allein auf den Originaldaten | 14 | 0.9143 | 1.2805 | 0.6481 | 0.1658 | -0.1047
 Ausreißer Median | einzeln | allein auf den Originaldaten | 14 | 1.0045 | 1.4745 | 0.5569 | 0.0289 | +0.0893
@@ -9,7 +10,7 @@ Ausreißer IQR-Grenze | einzeln | allein auf den Originaldaten | 14 | 0.8482 | 1
 Ausreißer 5./95. Perzentil | einzeln | allein auf den Originaldaten | 14 | 0.8524 | 1.2757 | 0.7116 | 0.0450 | -0.1095
 Ausreißer Winsorizing | einzeln | allein auf den Originaldaten | 14 | 0.8541 | 1.2878 | 0.7111 | 0.0337 | -0.0974
 Ausreißer 5./95. Perzentil (alle Schadstoffe) | einzeln | allein auf den Originaldaten | 14 | 0.7977 | 1.3802 | 0.7551 | -0.0470 | -0.0050
-log(1+x) | einzeln | allein auf den Originaldaten, Vorbedingung: negative Werte auf 0 | 14 | 0.8633 | 1.2702 | 0.6593 | -0.2713 | -0.1150
+log(1+x) | einzeln | allein auf den Originaldaten, Vorbedingung: negative Werte als NaN | 14 | 0.8621 | 1.2689 | 0.6630 | -0.2603 | -0.1163
 PowerTransformer | einzeln | allein auf den Originaldaten | 14 | 0.8695 | 1.4742 | 0.7116 | -0.0021 | +0.0890
 co2/o3 entfernt | einzeln | allein auf den Originaldaten | 12 | 1.4309 | 1.3661 | 0.2810 | 0.1623 | -0.0191
 Listwise Deletion | einzeln | allein auf den Originaldaten | 14 | 1.4366 | 1.5119 | 0.3575 | -0.0541 | +0.1267
@@ -27,90 +28,93 @@ Feature Selection: VIF < 10 | einzeln | allein auf den Originaldaten, Vorbedingu
 Feature Selection: Backward Elimination | einzeln | allein auf den Originaldaten, Vorbedingung: fehlende Werte mit dem Trainings-Median | 13 | 1.3870 | 1.3853 | 0.3225 | 0.0938 | +0.0001
 Feature Selection: Forward Selection | einzeln | allein auf den Originaldaten, Vorbedingung: fehlende Werte mit dem Trainings-Median | 8 | 1.4834 | 1.0705 | 0.2271 | 0.4762 | -0.3147
 Negativwerte auf 0 | kumulativ | negative Konzentrationen auf 0 gesetzt | 14 | 1.3844 | 1.3865 | 0.3232 | 0.0961 | +0.0013
-ENTSCHEIDUNG Negativwerte auf 0: ja (Plausibilitätskorrektur, negative Konzentrationen sind unmöglich)
-Regen pro Stunde | kumulativ | rain_vol (Zählerstand) durch rain_per_hour ersetzt | 14 | 1.3852 | 1.2223 | 0.3172 | 0.2647 | -0.1630
+Negativwerte als NaN | kumulativ | negative Konzentrationen als fehlend markiert, gefüllt in 5.4 | 14 | 1.3841 | 1.3879 | 0.3235 | 0.0946 | +0.0027
+ENTSCHEIDUNG Negativwerte auf 0: nein (jeder negative Messwert wäre genau 0, künstliche Häufung bei 0)
+ENTSCHEIDUNG Negativwerte als NaN: ja (Plausibilitätskorrektur, negative Konzentrationen sind unmöglich, der wahre Wert wird in 5.4 geschätzt)
+Regen pro Stunde | kumulativ | rain_vol (Zählerstand) durch rain_per_hour ersetzt | 14 | 1.3849 | 1.2233 | 0.3175 | 0.2639 | -0.1619
 ENTSCHEIDUNG Regen pro Stunde: ja (regelbasierte Korrektur, der Zählerstand ist keine Regenmenge)
-Ausreißer Mittelwert | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; keine Transformation | 14 | 0.9119 | 1.1498 | 0.6459 | 0.3106 | -0.2354
-Ausreißer Mittelwert | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; log(1+x) auf ['no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8769 | 1.1410 | 0.6628 | 0.3362 | -0.2442
-Ausreißer Mittelwert | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; PowerTransformer auf ['no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8478 | 1.2951 | 0.6881 | 0.1846 | -0.0901
-Ausreißer Median | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Median ersetzt; keine Transformation | 14 | 1.0061 | 1.2875 | 0.5531 | 0.1716 | -0.0977
-Ausreißer Median | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Median ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.9663 | 1.2563 | 0.5891 | 0.3106 | -0.1290
-Ausreißer Median | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Median ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.9364 | 1.4144 | 0.6155 | 0.1573 | +0.0292
-Ausreißer IQR-Grenze | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; keine Transformation | 14 | 0.8406 | 1.1568 | 0.7191 | 0.2403 | -0.2284
-Ausreißer IQR-Grenze | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8462 | 1.1985 | 0.7285 | 0.3138 | -0.1867
-Ausreißer IQR-Grenze | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8331 | 1.3481 | 0.7358 | 0.1890 | -0.0372
-Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; keine Transformation | 14 | 0.8453 | 1.1710 | 0.7122 | 0.1934 | -0.2142
-Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8423 | 1.2102 | 0.7303 | 0.2922 | -0.1750
-Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8333 | 1.3583 | 0.7359 | 0.1759 | -0.0269
-Ausreißer Winsorizing | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; keine Transformation | 14 | 0.8470 | 1.1837 | 0.7117 | 0.1840 | -0.2016
-Ausreißer Winsorizing | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8379 | 1.2240 | 0.7330 | 0.2773 | -0.1612
-Ausreißer Winsorizing | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8367 | 1.3594 | 0.7359 | 0.1748 | -0.0258
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'co2'] durch 5./95. Perzentil ersetzt; keine Transformation | 14 | 0.7894 | 1.3842 | 0.7570 | -0.0550 | -0.0010
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'co2'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8020 | 1.3901 | 0.7557 | 0.0914 | +0.0049
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'co2'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8389 | 1.3716 | 0.7336 | 0.1615 | -0.0136
-Ausreißer Mittelwert | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; keine Transformation | 12 | 0.9727 | 1.0096 | 0.6203 | 0.4490 | -0.3756
-Ausreißer Mittelwert | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; log(1+x) auf ['no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.9104 | 0.9951 | 0.6478 | 0.5072 | -0.3901
-Ausreißer Mittelwert | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; PowerTransformer auf ['no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8739 | 1.2036 | 0.6787 | 0.3209 | -0.1816
-Ausreißer Median | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Median ersetzt; keine Transformation | 12 | 1.0617 | 1.2097 | 0.5279 | 0.2214 | -0.1755
-Ausreißer Median | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Median ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 1.0086 | 1.1101 | 0.5711 | 0.4493 | -0.2751
-Ausreißer Median | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Median ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.9675 | 1.3491 | 0.6044 | 0.2610 | -0.0361
-Ausreißer IQR-Grenze | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; keine Transformation | 12 | 0.9087 | 0.9163 | 0.6909 | 0.4873 | -0.4689
-Ausreißer IQR-Grenze | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Ausreißer IQR-Grenze | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8688 | 1.1497 | 0.7216 | 0.4070 | -0.2355
-Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; keine Transformation | 12 | 0.9124 | 0.9460 | 0.6834 | 0.4374 | -0.4392
-Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8852 | 0.8549 | 0.7104 | 0.6091 | -0.5303
-Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8688 | 1.1583 | 0.7216 | 0.3970 | -0.2269
-Ausreißer Winsorizing | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; keine Transformation | 12 | 0.9137 | 0.9559 | 0.6828 | 0.4311 | -0.4293
-Ausreißer Winsorizing | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8796 | 0.8652 | 0.7129 | 0.6012 | -0.5201
-Ausreißer Winsorizing | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8724 | 1.1515 | 0.7209 | 0.4026 | -0.2337
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp'] durch 5./95. Perzentil ersetzt; keine Transformation | 12 | 0.8245 | 1.2241 | 0.7446 | 0.1747 | -0.1611
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8376 | 1.1303 | 0.7408 | 0.3810 | -0.2549
-Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8780 | 1.1168 | 0.7159 | 0.4334 | -0.2684
+Ausreißer Mittelwert | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; keine Transformation | 14 | 0.9117 | 1.1498 | 0.6461 | 0.3100 | -0.2355
+Ausreißer Mittelwert | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; log(1+x) auf ['no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8776 | 1.1343 | 0.6649 | 0.3451 | -0.2509
+Ausreißer Mittelwert | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; PowerTransformer auf ['no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8491 | 1.2940 | 0.6885 | 0.1871 | -0.0912
+Ausreißer Median | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Median ersetzt; keine Transformation | 14 | 1.0061 | 1.2882 | 0.5533 | 0.1713 | -0.0970
+Ausreißer Median | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Median ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.9651 | 1.2496 | 0.5919 | 0.3212 | -0.1357
+Ausreißer Median | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Median ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.9377 | 1.4088 | 0.6161 | 0.1651 | +0.0236
+Ausreißer IQR-Grenze | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; keine Transformation | 14 | 0.8403 | 1.1570 | 0.7193 | 0.2391 | -0.2282
+Ausreißer IQR-Grenze | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8457 | 1.1796 | 0.7308 | 0.3294 | -0.2056
+Ausreißer IQR-Grenze | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8336 | 1.3369 | 0.7364 | 0.2014 | -0.0483
+Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; keine Transformation | 14 | 0.8450 | 1.1711 | 0.7124 | 0.1921 | -0.2141
+Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8420 | 1.1913 | 0.7327 | 0.3082 | -0.1939
+Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8338 | 1.3465 | 0.7365 | 0.1889 | -0.0387
+Ausreißer Winsorizing | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; keine Transformation | 14 | 0.8468 | 1.1837 | 0.7119 | 0.1827 | -0.2015
+Ausreißer Winsorizing | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8375 | 1.2072 | 0.7352 | 0.2918 | -0.1780
+Ausreißer Winsorizing | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'co2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8375 | 1.3502 | 0.7364 | 0.1848 | -0.0350
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'co2'] durch 5./95. Perzentil ersetzt; keine Transformation | 14 | 0.7888 | 1.3799 | 0.7574 | -0.0530 | -0.0053
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'co2'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8032 | 1.3789 | 0.7564 | 0.1036 | -0.0063
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 behalten | kumulativ | co2/o3 behalten; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'co2'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 14 | 0.8408 | 1.3627 | 0.7340 | 0.1705 | -0.0225
+Ausreißer Mittelwert | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; keine Transformation | 12 | 0.9726 | 1.0098 | 0.6204 | 0.4488 | -0.3754
+Ausreißer Mittelwert | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; log(1+x) auf ['no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.9120 | 0.9959 | 0.6509 | 0.5056 | -0.3893
+Ausreißer Mittelwert | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Mittelwert ersetzt; PowerTransformer auf ['no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8768 | 1.2040 | 0.6794 | 0.3190 | -0.1812
+Ausreißer Median | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Median ersetzt; keine Transformation | 12 | 1.0615 | 1.2104 | 0.5280 | 0.2214 | -0.1748
+Ausreißer Median | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Median ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 1.0052 | 1.1135 | 0.5752 | 0.4470 | -0.2717
+Ausreißer Median | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Median ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.9693 | 1.3481 | 0.6055 | 0.2617 | -0.0371
+Ausreißer IQR-Grenze | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; keine Transformation | 12 | 0.9088 | 0.9166 | 0.6910 | 0.4865 | -0.4686
+Ausreißer IQR-Grenze | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Ausreißer IQR-Grenze | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch IQR-Grenze ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8701 | 1.1439 | 0.7227 | 0.4105 | -0.2413
+Ausreißer 5./95. Perzentil | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; keine Transformation | 12 | 0.9124 | 0.9464 | 0.6835 | 0.4365 | -0.4389
+Ausreißer 5./95. Perzentil | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8859 | 0.8563 | 0.7140 | 0.6067 | -0.5289
+Ausreißer 5./95. Perzentil | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8703 | 1.1526 | 0.7228 | 0.4009 | -0.2326
+Ausreißer Winsorizing | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; keine Transformation | 12 | 0.9137 | 0.9563 | 0.6829 | 0.4303 | -0.4289
+Ausreißer Winsorizing | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8810 | 0.8670 | 0.7163 | 0.5985 | -0.5182
+Ausreißer Winsorizing | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost'] durch Winsorizing ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8737 | 1.1475 | 0.7219 | 0.4047 | -0.2377
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | keine Transformation | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp'] durch 5./95. Perzentil ersetzt; keine Transformation | 12 | 0.8263 | 1.2223 | 0.7449 | 0.1740 | -0.1629
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | log(1+x) | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp'] durch 5./95. Perzentil ersetzt; log(1+x) auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8403 | 1.1274 | 0.7420 | 0.3837 | -0.2578
+Ausreißer 5./95. Perzentil (alle Schadstoffe) | PowerTransformer | co2/o3 entfernt | kumulativ | co2/o3 entfernt; Ausreißer ['pm25_lowcost', 'no', 'no2', 'black_carbon', 'ufp'] durch 5./95. Perzentil ersetzt; PowerTransformer auf ['pm25_lowcost', 'no', 'black_carbon', 'wind_speed', 'glob_rad', 'rain_per_hour'] | 12 | 0.8812 | 1.1125 | 0.7167 | 0.4354 | -0.2727
 ENTSCHEIDUNG Ausreißer IQR-Grenze | log(1+x) | co2/o3 entfernt: ja (niedrigster MAE der Validierung von 36 Kombinationen)
 ENTSCHEIDUNG übrige 35 Kombinationen: nein (höherer MAE der Validierung)
-Listwise Deletion | kumulativ | Trainingszeilen mit mehr als 2 fehlenden Werten gelöscht | 12 | 0.8776 | 0.9895 | 0.7394 | 0.4988 | -0.3957
+Listwise Deletion | kumulativ | Trainingszeilen mit mehr als 2 fehlenden Werten gelöscht | 12 | 0.8800 | 0.9927 | 0.7406 | 0.4942 | -0.3925
 ENTSCHEIDUNG Listwise Deletion: nein (MAE steigt)
-Imputation pm25_lowcost: Median | je Feature | pm25_lowcost mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation pm25_lowcost: Mittelwert | je Feature | pm25_lowcost mit Mittelwert, übrige Lücken Median | 12 | 0.8956 | 0.8381 | 0.7043 | 0.6330 | -0.5472
-Imputation no: Median | je Feature | no mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation no: Mittelwert | je Feature | no mit Mittelwert, übrige Lücken Median | 12 | 0.8895 | 0.8459 | 0.7081 | 0.6261 | -0.5393
-Imputation no: Regression | je Feature | no mit Regression, übrige Lücken Median | 12 | 0.8896 | 0.8436 | 0.7083 | 0.6272 | -0.5416
-Imputation no: KNN | je Feature | no mit KNN, übrige Lücken Median | 12 | 0.8896 | 0.8432 | 0.7082 | 0.6274 | -0.5420
-Imputation no2: Median | je Feature | no2 mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation no2: Mittelwert | je Feature | no2 mit Mittelwert, übrige Lücken Median | 12 | 0.8895 | 0.8466 | 0.7082 | 0.6259 | -0.5386
-Imputation no2: Regression | je Feature | no2 mit Regression, übrige Lücken Median | 12 | 0.8897 | 0.8454 | 0.7083 | 0.6264 | -0.5398
-Imputation no2: KNN | je Feature | no2 mit KNN, übrige Lücken Median | 12 | 0.8898 | 0.8448 | 0.7083 | 0.6266 | -0.5404
-Imputation ufp: Median | je Feature | ufp mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation ufp: Mittelwert | je Feature | ufp mit Mittelwert, übrige Lücken Median | 12 | 0.8895 | 0.8465 | 0.7082 | 0.6260 | -0.5387
-Imputation ufp: Regression | je Feature | ufp mit Regression, übrige Lücken Median | 12 | 0.8841 | 0.8753 | 0.7127 | 0.5981 | -0.5099
-Imputation ufp: KNN | je Feature | ufp mit KNN, übrige Lücken Median | 12 | 0.8839 | 0.8771 | 0.7132 | 0.5969 | -0.5081
-Imputation temperature: Median | je Feature | temperature mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation temperature: Mittelwert | je Feature | temperature mit Mittelwert, übrige Lücken Median | 12 | 0.8897 | 0.8459 | 0.7081 | 0.6263 | -0.5393
-Imputation relative_humidity: Median | je Feature | relative_humidity mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation relative_humidity: Mittelwert | je Feature | relative_humidity mit Mittelwert, übrige Lücken Median | 12 | 0.8894 | 0.8473 | 0.7083 | 0.6254 | -0.5379
-Imputation pressure: Median | je Feature | pressure mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation pressure: Mittelwert | je Feature | pressure mit Mittelwert, übrige Lücken Median | 12 | 0.8895 | 0.8460 | 0.7081 | 0.6262 | -0.5392
-Imputation wind_speed: Median | je Feature | wind_speed mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation wind_speed: Mittelwert | je Feature | wind_speed mit Mittelwert, übrige Lücken Median | 12 | 0.8895 | 0.8465 | 0.7082 | 0.6260 | -0.5387
-Imputation wind_direction: Median | je Feature | wind_direction mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation wind_direction: Mittelwert | je Feature | wind_direction mit Mittelwert, übrige Lücken Median | 12 | 0.8913 | 0.8415 | 0.7070 | 0.6302 | -0.5438
-Imputation glob_rad: Median | je Feature | glob_rad mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation glob_rad: Mittelwert | je Feature | glob_rad mit Mittelwert, übrige Lücken Median | 12 | 0.8890 | 0.8500 | 0.7084 | 0.6235 | -0.5352
-Imputation rain_per_hour: Median | je Feature | rain_per_hour mit Median, übrige Lücken Median | 12 | 0.8895 | 0.8464 | 0.7082 | 0.6260 | -0.5388
-Imputation rain_per_hour: Mittelwert | je Feature | rain_per_hour mit Mittelwert, übrige Lücken Median | 12 | 0.8892 | 0.8478 | 0.7083 | 0.6251 | -0.5374
-Imputation je Feature | kumulativ | pm25_lowcost: Mittelwert; no: KNN; no2: KNN; ufp: Median; temperature: Mittelwert; relative_humidity: Median; pressure: Mittelwert; wind_speed: Median; wind_direction: Mittelwert; glob_rad: Median; rain_per_hour: Median | 12 | 0.8980 | 0.8300 | 0.7027 | 0.6391 | -0.5552
+Imputation pm25_lowcost: Median | je Feature | pm25_lowcost mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation pm25_lowcost: Mittelwert | je Feature | pm25_lowcost mit Mittelwert, übrige Lücken Median | 12 | 0.8960 | 0.8411 | 0.7078 | 0.6295 | -0.5441
+Imputation no: Median | je Feature | no mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation no: Mittelwert | je Feature | no mit Mittelwert, übrige Lücken Median | 12 | 0.8922 | 0.8524 | 0.7113 | 0.6178 | -0.5329
+Imputation no: Regression | je Feature | no mit Regression, übrige Lücken Median | 12 | 0.8932 | 0.8471 | 0.7096 | 0.6242 | -0.5381
+Imputation no: KNN | je Feature | no mit KNN, übrige Lücken Median | 12 | 0.8922 | 0.8438 | 0.7098 | 0.6254 | -0.5414
+Imputation no2: Median | je Feature | no2 mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation no2: Mittelwert | je Feature | no2 mit Mittelwert, übrige Lücken Median | 12 | 0.8900 | 0.8483 | 0.7117 | 0.6234 | -0.5369
+Imputation no2: Regression | je Feature | no2 mit Regression, übrige Lücken Median | 12 | 0.8902 | 0.8469 | 0.7118 | 0.6242 | -0.5383
+Imputation no2: KNN | je Feature | no2 mit KNN, übrige Lücken Median | 12 | 0.8904 | 0.8463 | 0.7118 | 0.6244 | -0.5389
+Imputation ufp: Median | je Feature | ufp mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation ufp: Mittelwert | je Feature | ufp mit Mittelwert, übrige Lücken Median | 12 | 0.8899 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation ufp: Regression | je Feature | ufp mit Regression, übrige Lücken Median | 12 | 0.8832 | 0.8800 | 0.7163 | 0.5950 | -0.5052
+Imputation ufp: KNN | je Feature | ufp mit KNN, übrige Lücken Median | 12 | 0.8829 | 0.8816 | 0.7167 | 0.5940 | -0.5036
+Imputation temperature: Median | je Feature | temperature mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation temperature: Mittelwert | je Feature | temperature mit Mittelwert, übrige Lücken Median | 12 | 0.8902 | 0.8476 | 0.7116 | 0.6239 | -0.5376
+Imputation relative_humidity: Median | je Feature | relative_humidity mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation relative_humidity: Mittelwert | je Feature | relative_humidity mit Mittelwert, übrige Lücken Median | 12 | 0.8898 | 0.8489 | 0.7118 | 0.6230 | -0.5363
+Imputation pressure: Median | je Feature | pressure mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation pressure: Mittelwert | je Feature | pressure mit Mittelwert, übrige Lücken Median | 12 | 0.8900 | 0.8477 | 0.7117 | 0.6238 | -0.5375
+Imputation wind_speed: Median | je Feature | wind_speed mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation wind_speed: Mittelwert | je Feature | wind_speed mit Mittelwert, übrige Lücken Median | 12 | 0.8900 | 0.8482 | 0.7117 | 0.6236 | -0.5370
+Imputation wind_direction: Median | je Feature | wind_direction mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation wind_direction: Mittelwert | je Feature | wind_direction mit Mittelwert, übrige Lücken Median | 12 | 0.8917 | 0.8426 | 0.7105 | 0.6284 | -0.5426
+Imputation glob_rad: Median | je Feature | glob_rad mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation glob_rad: Mittelwert | je Feature | glob_rad mit Mittelwert, übrige Lücken Median | 12 | 0.8895 | 0.8517 | 0.7119 | 0.6209 | -0.5335
+Imputation rain_per_hour: Median | je Feature | rain_per_hour mit Median, übrige Lücken Median | 12 | 0.8900 | 0.8481 | 0.7117 | 0.6236 | -0.5371
+Imputation rain_per_hour: Mittelwert | je Feature | rain_per_hour mit Mittelwert, übrige Lücken Median | 12 | 0.8896 | 0.8495 | 0.7118 | 0.6226 | -0.5357
+Imputation je Feature | kumulativ | pm25_lowcost: Mittelwert; no: KNN; no2: KNN; ufp: Median; temperature: Mittelwert; relative_humidity: Median; pressure: Mittelwert; wind_speed: Median; wind_direction: Mittelwert; glob_rad: Median; rain_per_hour: Median | 12 | 0.9004 | 0.8311 | 0.7041 | 0.6368 | -0.5541
 ENTSCHEIDUNG Imputation je Feature: ja (MAE sinkt gegenüber dem Median für alle Features)
-Windrichtung sin/cos | kumulativ | wind_direction durch wind_sin und wind_cos ersetzt | 13 | 0.9016 | 0.8076 | 0.7057 | 0.6616 | -0.5776
+Variante Negativwerte auf 0, Stand 5.4 | Vergleich | alle Schritte bis 5.4, negative Werte auf 0 statt NaN | 12 | 0.8980 | 0.8300 | 0.7027 | 0.6391 | -0.5552
+Windrichtung sin/cos | kumulativ | wind_direction durch wind_sin und wind_cos ersetzt | 13 | 0.9038 | 0.8117 | 0.7070 | 0.6579 | -0.5735
 ENTSCHEIDUNG Windrichtung sin/cos: ja (MAE sinkt)
-Interaktion Lowcost x Feuchte | kumulativ | neues Feature lowcost_x_humidity | 14 | 0.9030 | 0.7601 | 0.7083 | 0.7071 | -0.6251
+Interaktion Lowcost x Feuchte | kumulativ | neues Feature lowcost_x_humidity | 14 | 0.9044 | 0.7613 | 0.7100 | 0.7067 | -0.6240
 ENTSCHEIDUNG Interaktion Lowcost x Feuchte: ja (MAE sinkt)
-StandardScaler | kumulativ | StandardScaler auf allen Features | 14 | 0.9030 | 0.7601 | 0.7083 | 0.7071 | -0.6251
+StandardScaler | kumulativ | StandardScaler auf allen Features | 14 | 0.9044 | 0.7613 | 0.7100 | 0.7067 | -0.6240
 ENTSCHEIDUNG StandardScaler: ja (MAE unverändert, Koeffizienten vergleichbar, wichtig für Aufgabe 3)
 Feature Selection: Varianzfilter | Feature Selection | entfernt: no, no2, black_carbon, ufp, temperature, pressure, wind_speed, rain_per_hour | 6 | 1.2011 | 1.0540 | 0.5270 | 0.4216 | -0.3312
 Feature Selection: Top 5 Korrelation | Feature Selection | entfernt: no, ufp, temperature, relative_humidity, pressure, wind_speed, glob_rad, rain_per_hour, wind_sin | 5 | 1.0373 | 1.3355 | 0.6216 | 0.2118 | -0.0497
-Feature Selection: Top 10 Korrelation | Feature Selection | entfernt: temperature, relative_humidity, glob_rad, rain_per_hour | 10 | 0.9996 | 1.1571 | 0.6563 | 0.3803 | -0.2281
-Feature Selection: VIF < 10 | Feature Selection | entfernt: relative_humidity, lowcost_x_humidity | 12 | 0.9024 | 0.8134 | 0.7035 | 0.6582 | -0.5718
-Feature Selection: Backward Elimination | Feature Selection | entfernt: nichts | 14 | 0.9030 | 0.7601 | 0.7083 | 0.7071 | -0.6251
+Feature Selection: Top 10 Korrelation | Feature Selection | entfernt: temperature, relative_humidity, glob_rad, rain_per_hour | 10 | 0.9952 | 1.1405 | 0.6614 | 0.3938 | -0.2447
+Feature Selection: VIF < 10 | Feature Selection | entfernt: relative_humidity, lowcost_x_humidity | 12 | 0.9061 | 0.8171 | 0.7051 | 0.6548 | -0.5681
+Feature Selection: Backward Elimination | Feature Selection | entfernt: nichts | 14 | 0.9044 | 0.7613 | 0.7100 | 0.7067 | -0.6240
 Feature Selection: Forward Selection | Feature Selection | entfernt: no, no2, black_carbon, pressure, wind_speed, wind_sin, wind_cos | 7 | 1.0592 | 0.8547 | 0.6103 | 0.6561 | -0.5305
 ENTSCHEIDUNG Feature Selection: Varianzfilter: nein (höherer MAE der Validierung)
 ENTSCHEIDUNG Feature Selection: Top 5 Korrelation: nein (höherer MAE der Validierung)
@@ -119,4 +123,4 @@ ENTSCHEIDUNG Feature Selection: VIF < 10: nein (höherer MAE der Validierung)
 ENTSCHEIDUNG Feature Selection: Forward Selection: nein (höherer MAE der Validierung)
 ENTSCHEIDUNG Feature Selection: Backward Elimination: nein (kein Verfahren senkt den MAE)
 TEST Baseline | 1464 Zeilen, 1419 bewertet | MAE Test 2.2015 | R2 Test -0.1199
-TEST Finales Modell | 1464 Zeilen, 1419 bewertet | MAE Test 1.5520 | R2 Test 0.4867
+TEST Finales Modell | 1464 Zeilen, 1419 bewertet | MAE Test 1.5505 | R2 Test 0.4879
